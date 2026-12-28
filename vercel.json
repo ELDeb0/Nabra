@@ -1,0 +1,46 @@
+{
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "Content-Security-Policy",
+     "value": "default-src 'self'; script-src 'self' 'sha256-vZoTjEv+quQsGdN1cR8d8B9TW0ajVFij834qcaui7YE=' 'sha256-0C/cDLqQfNtXFuy0cZ+leJTjvbj9LOlzC1+wdEln1tM=' 'sha256-tmQSkklzoslhH14gdwCspLK/u4SYhKv3ukX73/NEbvk=' 'sha256-nkvJ9nVykkEC1pIYPNPKTE/wTxiM2OggFoD8YAVsHMs=' https://www.gstatic.com/firebasejs/ https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob: data:; connect-src 'self' https://*.googleapis.com https://apis.google.com https://www.gstatic.com https://fonts.gstatic.com; frame-src https://linguaforgee.firebaseapp.com https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    },
+    {
+     "key": "X-Frame-Options",
+     "value": "DENY"
+    },
+    {
+     "key": "X-Content-Type-Options",
+     "value": "nosniff"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "strict-origin-when-cross-origin"
+    },
+    {
+     "key": "Permissions-Policy",
+     "value": "camera=(), geolocation=(), payment=(), microphone=(self)"
+    },
+    {
+     "key": "Strict-Transport-Security",
+     "value": "max-age=31536000"
+    },
+    {
+     "key": "Cross-Origin-Opener-Policy",
+     "value": "same-origin-allow-popups"
+    }
+   ]
+  },
+  {
+   "source": "/sw.js",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache"
+    }
+   ]
+  }
+ ]
+}
