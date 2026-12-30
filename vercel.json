@@ -15,7 +15,7 @@
    "headers": [
     {
      "key": "Content-Security-Policy",
-     "value": "default-src 'self'; script-src 'self' 'sha256-vZoTjEv+quQsGdN1cR8d8B9TW0ajVFij834qcaui7YE=' 'sha256-CcdhhM/rjiOhkW3mYnq0FWfU5YPGdYCfmp1HeXmosBo=' 'sha256-tmQSkklzoslhH14gdwCspLK/u4SYhKv3ukX73/NEbvk=' 'sha256-opaxy79ipnHRWcfeNuePeuN1gzyyO82RU5RQ9GMLTdw=' https://www.gstatic.com/firebasejs/ https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob: data:; connect-src 'self' https://*.googleapis.com https://apis.google.com https://www.gstatic.com https://fonts.gstatic.com; frame-src 'self' https://linguaforgee.firebaseapp.com https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+     "value": "default-src 'self'; script-src 'self' 'sha256-vZoTjEv+quQsGdN1cR8d8B9TW0ajVFij834qcaui7YE=' 'sha256-CcdhhM/rjiOhkW3mYnq0FWfU5YPGdYCfmp1HeXmosBo=' 'sha256-tmQSkklzoslhH14gdwCspLK/u4SYhKv3ukX73/NEbvk=' 'sha256-ZEI9Ti9bxHXwORvse9KhUgpTiHF7rVTX247dGGa6GXc=' https://www.gstatic.com/firebasejs/ https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob: data:; connect-src 'self' https://*.googleapis.com https://apis.google.com https://www.gstatic.com https://fonts.gstatic.com; frame-src 'self' https://linguaforgee.firebaseapp.com https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
     },
     {
      "key": "X-Frame-Options",
