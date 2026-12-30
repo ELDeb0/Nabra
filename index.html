@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vZoTjEv+quQsGdN1cR8d8B9TW0ajVFij834qcaui7YE=' 'sha256-CcdhhM/rjiOhkW3mYnq0FWfU5YPGdYCfmp1HeXmosBo=' 'sha256-tmQSkklzoslhH14gdwCspLK/u4SYhKv3ukX73/NEbvk=' 'sha256-ZEI9Ti9bxHXwORvse9KhUgpTiHF7rVTX247dGGa6GXc=' https://www.gstatic.com/firebasejs/ https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob: data:; connect-src 'self' https://*.googleapis.com https://apis.google.com https://www.gstatic.com https://fonts.gstatic.com; frame-src 'self' https://linguaforgee.firebaseapp.com https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vZoTjEv+quQsGdN1cR8d8B9TW0ajVFij834qcaui7YE=' 'sha256-TlIcAsD9XTRn//c2n/aFZZ1y9wH2zPIQuw0pBUIQBlo=' 'sha256-tmQSkklzoslhH14gdwCspLK/u4SYhKv3ukX73/NEbvk=' 'sha256-14gLK/vffAA1C1Oib2+Kw4IEy6a71aogiTFtegjJrWk=' https://www.gstatic.com/firebasejs/ https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob: data:; connect-src 'self' https://*.googleapis.com https://apis.google.com https://www.gstatic.com https://fonts.gstatic.com; frame-src 'self' https://linguaforgee.firebaseapp.com https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>نَبْرة · مختبر الصوتيات</title>
 <meta name="claude:search" content="مختبر صوتيات جامعي لتدريب الترانسكريبشن بالأبجدية الصوتية IPA. خريطة تقدم، تسجيل صوتي لكل صوت، ومحطات علاجية تتولد من أخطاء الطالب. IPA transcription and phonetics trainer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -153,7 +153,7 @@ const tok=s=>s.replace(/[ˈˌ\/\s.]/g,'').match(/tʃ|dʒ|eɪ|aɪ|ɔɪ|əʊ|aʊ|�
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const pct=p=>{const h=S.h[p];return h&&h.length?Math.round(h.reduce((a,b)=>a+b)/h.length*100):null};
 const weak=()=>ALL.filter(p=>S.h[p]&&S.h[p].length>=4&&pct(p)<70).sort((a,b)=>pct(a)-pct(b));
-const frac=p=>{const h=S.h[p]||[];return `${h.reduce((a,b)=>a+b,0)} من ${h.length}`},today=(d=0)=>new Date(Date.now()-d*864e5).toLocaleDateString('en-CA'),tested=u=>u.s.filter(p=>S.h[p]).length;
+const frac=p=>{const h=S.h[p]||[];return `${h.reduce((a,b)=>a+b,0)} من ${h.length}`},today=(d=0)=>{const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()-d);return x.toLocaleDateString('en-CA')},tested=u=>u.s.filter(p=>S.h[p]).length;
 const near=p=>PAIR.filter(x=>x.includes(p)).map(x=>x[0]===p?x[1]:x[0]);
 let AC,AN,cur,au={},seq=0;const BUF=new Map();
 async function play(d,r=1,label=''){const me=++seq,h=au;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')await AC.resume();
@@ -254,7 +254,7 @@ view(btn('رجوع',tools),el('h2','ipa',`/${p}/`),m,msg,row(btn('المرجع',
 function cards(){tabs(-1);S.box=S.box||{};S.due=S.due||{};const now=Date.now(),due=ALL.filter(p=>(S.due[p]||0)<=now);
 if(!due.length){view(el('h2','','خلّصت بطاقات النهارده'),row(btn('رجوع',tools,'go')));return}
 const p=due[0],back=el('div'),front=el('div','big',`/${p}/`);
-const grade=ok=>{S.box[p]=ok?Math.min((S.box[p]||0)+1,4):0;S.due[p]=Date.now()+[6e4,864e5,2592e5,6048e5,12096e5][S.box[p]];save();cards()};
+const grade=ok=>{const L=S.log[today()]=S.log[today()]||[0,0];L[0]+=ok?1:0;L[1]++;QTYPE=null;award(false,L);S.box[p]=ok?Math.min((S.box[p]||0)+1,4):0;S.due[p]=Date.now()+[6e4,864e5,2592e5,6048e5,12096e5][S.box[p]];save();cards()};
 const flip=btn('اقلب البطاقة',()=>{flip.remove();const m=mouth();back.append(el('p','info',INFO[p]),m,row(btn('ما عرفتهاش',()=>grade(false)),btn('عرفتها',()=>grade(true),'go')));sound(p)},'go');
 view(btn('رجوع',tools),el('p','mut',`فاضل ${due.length} بطاقة. قول الصوت ووصفه، وبعدين اقلب.`),front,row(flip),back)}
 function report(){tabs(-1);const tot=Object.values(S.log).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]),ta=el('textarea');ta.rows=9;ta.readOnly=true;
@@ -513,12 +513,12 @@ if(L[1]===10){p+=50;toast('هدف اليوم +50');const s=streak(),m={3:60,7:15
 function week(){const d=el('div','sheet'),s=streak(),next=[3,7,14,30,60,100].find(x=>x>s)||s+30,cal=el('div','cal');for(let i=27;i>=0;i--){const n=(S.log[today(i)]||[0,0])[1];cal.append(el('span',(S.frozen||{})[today(i)]?'ice':n>=10?'full':n?'half':'',new Date(Date.now()-i*864e5).getDate()))}
 d.append(el('div','flame',String(s)),el('b','',`يوم ستريك · أطول ${best()}`),el('p','mut',`دروع الحماية: ${S.shields||0} من 3 · فاضل ${next-s} يوم لمحطة ${next}`),bar(s/next*100),cal,el('p','mut small','أصفر: كملت الهدف · باهت: اتمرنت · أزرق: درع'),el('div','mut',`${S.points||0} نقطة · المستوى ${Math.floor((S.points||0)/200)+1} · مضاعف ×${(1+Math.min(s,10)*.05).toFixed(2)}`),btn('لوحة المتصدرين',leaders,'go'));return d}
 /* متصدرين */
-async function leaders(){color('#b45309');tabs(5);const top=head('المتصدرين','الترتيب حسب النقاط','cup');view(top,el('p','mut center','لحظة…'));let rows;
+async function leaders(){color('#b45309');tabs(5);const top=head('المتصدرين','أول 20 حسب النقاط','cup');view(top,el('p','mut center','لحظة…'));let rows;
 try{rows=window.boardRows?await boardRows():Object.keys(store.get('pl_users')||{}).map(n=>{const s=store.get('pl4:'+n)||{};return{id:n,name:n,points:s.points||0,photo:s.photo}}).filter(r=>r.points>0).sort((a,b)=>b.points-a.points)}catch(e){view(top,el('p','','ما قدرتش أحمّل اللوحة. راجع النت والرولز. '+(e.code||'')),row(btn('جرّب تاني',leaders)));return}
-const me=window.uid?uid():USER,at=rows.findIndex(r=>r.id===me),face=(r,c)=>{const a=el('div','ava '+c,[...String(r.name||'؟')][0]);if(String(r.photo).startsWith('data:image/')){const m=el('img');m.src=r.photo;m.alt='';a.replaceChildren(m)}return a};
+rows=rows.slice(0,20).map(r=>r.id===(window.uid?uid():USER)?{...r,name:USER,photo:S.photo||''}:r);const me=window.uid?uid():USER,at=rows.findIndex(r=>r.id===me),face=(r,c)=>{const a=el('div','ava '+c,[...String(r.name||'؟')][0]);if(String(r.photo).startsWith('data:image/')){const m=el('img');m.src=r.photo;m.alt='';a.replaceChildren(m)}return a};
 const pod=el('div','podium');[1,0,2].forEach(i=>{const r=rows[i];if(!r)return;const c=el('div','p'+(i+1)+(i===at?' me':''));c.append(face(r,i?'sm':'lg'),el('b','',r.name),el('small','',r.points+' نقطة'),el('i','',i+1));pod.append(c)});
 const list=el('div');rows.slice(3).forEach((r,i)=>{const d=el('div','rank'+(i+3===at?' me':''));d.append(el('strong','',i+4),face(r,'sm'),el('b','',r.name),el('span','',`${r.points} · م${Math.floor(r.points/200)+1}`));list.append(d)});
-const mine_=el('div','sheet');if(window.pushError)mine_.append(el('p','tip','نقاطك لسه ما اتحفظتش: '+window.pushError));mine_.append(el('b','',at<0?'لسه مش في اللوحة':`ترتيبك ${at+1} من ${rows.length}`),el('p','mut',at<0?'حل أسئلة علشان تظهر.':at?`فاضل ${rows[at-1].points-rows[at].points+1} نقطة وتعدّي ${rows[at-1].name}`:'إنت الأول. حافظ على مكانك.'),row(btn('زوّد نقاطك',random,'go'),btn('حدّث',leaders)));
+const mine_=el('div','sheet');if(window.pushError)mine_.append(el('p','tip','نقاطك لسه ما اتحفظتش: '+window.pushError));mine_.append(el('b','',at<0?(S.points?`برّه أول 20 · معاك ${S.points} نقطة`:'لسه مش في اللوحة'):`ترتيبك ${at+1} من ${rows.length}`),el('p','mut',at<0?(S.points?'اجمع نقاط أكتر علشان تدخل أول 20.':'حل أسئلة علشان تظهر.'):at?`فاضل ${rows[at-1].points-rows[at].points+1} نقطة وتعدّي ${rows[at-1].name}`:'إنت الأول. حافظ على مكانك.'),row(btn('زوّد نقاطك',random,'go'),btn('حدّث',leaders)));
 view(top,mine_,pod,list,howPoints())}
 /* توليد عشوائي */
 const LV={'سهل':[0,2,5,7,10],'متوسط':[0,1,4,6,7,8],'صعب':[1,3,4,6,8,9]};
@@ -681,6 +681,11 @@ view(btn('رجوع',tools),head('دفتر أخطائي','الكلمة بتخرج
 function howPoints(){const d=el('details','card'),n=S.seen&&S.seen.d===today()?S.seen.n:0;d.append(el('summary','','إزاي تكسب نقاط؟'),...['محطة جديدة: 50، ولو جبت 95% أو أكتر 70 (مرة واحدة)','تحدي اليوم: 30','محطة المفاجأة: 40','هدف اليوم (10 أسئلة): 10',`التدريب: نقطة للإجابة الصح، بحد أقصى 30 في اليوم (النهارده ${n} من 30)`].map(x=>el('p','',x)));return d}
 const net=()=>{let b=document.getElementById('net');if(!b){b=el('div','','مفيش نت. تقدّمك محفوظ على الجهاز وهيترفع لما يرجع.');b.id='net';document.body.append(b)}b.hidden=navigator.onLine};
 addEventListener('offline',net);addEventListener('online',()=>{net();if(USER)save()});
+function award(ok,L){if(!S.seen||S.seen.d!==today())S.seen={d:today(),n:0,k:{}};let p=0,why=[];
+if(ok){const q=QTYPE!==null&&typeof G!=='undefined'&&G?G.q[G.i]:null,key=q?QTYPE+'|'+(q.w?q.w[0]:q.p):'x'+Math.random();if(!(q&&G.id>=0)&&!S.seen.k[key]&&S.seen.n<30){S.seen.k[key]=1;S.seen.n++;p=1}}
+/* هدف اليوم بيتحسب حتى لو الإجابة العاشرة غلط */
+if(L[1]>=10&&S.goal!==today()){S.goal=today();const s=streak(),m={3:20,7:50,14:100,30:250}[s]||0;p+=10+m;why.push('هدف اليوم +10');if(m)why.push(`ستريك ${s} يوم +${m}`);if(s&&s%7===0&&S.lastShield!==today()){S.lastShield=today();S.shields=Math.min(3,(S.shields||0)+1);why.push('كسبت درع ستريك')}}
+if(p){S.points=(S.points||0)+p;toast(why.length?why.join(' · '):'+'+p);const h=document.getElementById('top');if(h&&h.style.display!=='none')appbar(true)}}
 window.ready=Promise.all([openVault(),new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r))]).then(()=>{if(window.firebase)return;if(window.HOSTED&&location.hostname!=='localhost'){const m=el('div','logo');m.innerHTML=LOGO;m.append(el('p','','مفيش اتصال بخدمة الدخول. راجع النت.'),btn('جرّب تاني',()=>location.reload(),'go'));view(m);return}const last=store.get('pl_user');last&&(store.get('pl_users')||{})[last]?enter(last):login()});
 </script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>(()=>{if(!window.firebase)return;
@@ -689,10 +694,10 @@ const auth=firebase.auth(),db=firebase.firestore();auth.languageCode='ar';let ti
 let booted=false;const local=save,ref=()=>db.collection('users').doc(auth.currentUser.uid);
 save=()=>{S.ts=Date.now();local();clearTimeout(timer);const u=auth.currentUser;if(u)timer=setTimeout(()=>{ref().set(record()).catch(()=>{});tries=0;pushBoard()},800)};
 window.uid=()=>auth.currentUser&&auth.currentUser.uid;
-window.boardRows=async()=>(await pushBoard(),await db.collection('ranks').where('points','>',0).orderBy('points','desc').limit(30).get()).docs.map(d=>({id:d.id,...d.data()}));
+window.boardRows=async()=>(await pushBoard(),await db.collection('ranks').where('points','>',0).orderBy('points','desc').limit(20).get()).docs.map(d=>({id:d.id,...d.data()}));
 let bt,tries=0;
 async function pushBoard(){clearTimeout(bt);const u=auth.currentUser;if(!u||!(S.points>0))return;try{const r=db.collection('ranks').doc(u.uid),snap=await r.get(),o=snap.exists?snap.data():null,have=o?o.points:0,now=firebase.firestore.FieldValue.serverTimestamp(),fresh=!o||!o.dayStart||Date.now()-o.dayStart.toMillis()>=864e5,base=fresh?have:o.dayBase,points=Math.max(have,Math.min(S.points,have+80,base+500));
-const prev=S.synced;S.synced=points;try{await r.set({name:USER.slice(0,40),points,photo:S.photo||'',at:now,dayStart:fresh?now:o.dayStart,dayBase:base})}catch(x){S.synced=prev;throw x}store.set(KEY,S);window.pushError='';if(points<Math.min(S.points,base+500))bt=setTimeout(pushBoard,3500)}catch(e){window.pushError=e.code||e.message;if(++tries<5)bt=setTimeout(pushBoard,4000)}}
+const nm=USER.slice(0,40),pic=S.photo||'';if(o&&points===have){if(o.name!==nm||o.photo!==pic)await r.update({name:nm,photo:pic,at:now});window.pushError='';return}const prev=S.synced;S.synced=points;try{await r.set({name:USER.slice(0,40),points,photo:S.photo||'',at:now,dayStart:fresh?now:o.dayStart,dayBase:base})}catch(x){S.synced=prev;throw x}store.set(KEY,S);window.pushError='';if(points<Math.min(S.points,base+500))bt=setTimeout(pushBoard,3500)}catch(e){window.pushError=e.code||e.message;if(++tries<5)bt=setTimeout(pushBoard,4000)}}
 window.verifyBar=()=>null;
 window.claim=async id=>{const u=auth.currentUser;if(!u||id!==window.cloudLevel)return;try{await db.collection('progress').doc(u.uid).set({level:id+1,at:firebase.firestore.FieldValue.serverTimestamp()});window.cloudLevel=id+1;sync();toast('المحطة اللي بعدها اتفتحت')}catch(e){toast('السيرفر لسه ما أكدش، هنحاول تاني');setTimeout(()=>claim(id),30000)}};
 const record=()=>{const i=S.info||{},u=auth.currentUser;return{verified:true,data:JSON.stringify(S),ts:S.ts||Date.now(),name:String(USER).slice(0,80),email:u.email||'',uni:i.uni||'',dep:i.dep||'',year:i.year||'',points:S.points||0,streak:streak(),stations:(S.done||[]).filter(Boolean).length}};
